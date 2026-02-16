@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Red Test - NEXORA</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-box {
+            padding: 20px;
+            margin: 20px;
+            border: 3px solid;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .red-test {
+            border-color: red;
+            background: red;
+            color: white;
+        }
+        
+        .blue-test {
+            border-color: blue;
+            background: blue;
+            color: white;
+        }
+        
+        .result {
+            font-family: monospace;
+            background: #333;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Final Red Color Test</h1>
+    
+    <div class="test-box red-test">
+        This should be RED if old CSS still applies
+    </div>
+    
+    <div class="test-box blue-test">
+        This should be BLUE if new CSS applies
+    </div>
+    
+    <div class="result" id="result">
+        Testing CSS variables...
+    </div>
+    
+    <script>
+        // Test if red color still exists
+        const testElement = document.createElement('div');
+        testElement.style.color = 'red';
+        document.body.appendChild(testElement);
+        
+        const computedColor = window.getComputedStyle(testElement).color;
+        
+        const result = document.getElementById('result');
+        if (computedColor.toLowerCase().includes('rgb(209, 0, 31)') || computedColor.toLowerCase().includes('#d1001f')) {
+            result.innerHTML = '❌ RED COLOR STILL DETECTED!<br>Computed: ' + computedColor;
+            result.style.background = '#ffcccc';
+        } else {
+            result.innerHTML = '✅ RED COLOR ELIMINATED!<br>Computed: ' + computedColor;
+            result.style.background = '#ccffcc';
+        }
+        
+        // Clean up
+        document.body.removeChild(testElement);
+        
+        // Test CSS variables
+        const rootStyles = getComputedStyle(document.documentElement);
+        result.innerHTML += '<br><br>CSS Variables:<br>';
+        result.innerHTML += '--neon-red: ' + (rootStyles.getPropertyValue('--neon-red') || 'REMOVED (GOOD!)');
+        result.innerHTML += '<br>--neon-blue: ' + rootStyles.getPropertyValue('--neon-blue');
+        result.innerHTML += '<br>--nav-hover: ' + rootStyles.getPropertyValue('--nav-hover');
+    </script>
+</body>
+</html>

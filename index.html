@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA - Smart Registration. Seamless Events.</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&family=Open+Sans:wght@600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- Inline Theme Toggle Script -->
+    <script>
+        // Define function immediately in head
+        function toggleBackgroundMode() {
+            console.log('Change Mode button clicked - INLINE VERSION');
+            
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            console.log('Current theme before toggle:', currentTheme);
+            
+            // Force immediate change
+            if (currentTheme === 'dark') {
+                // Switch to light mode
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                console.log('✅ Switched to LIGHT mode');
+                
+                // Direct body manipulation
+                document.body.style.backgroundColor = '#FFFFFF';
+                document.body.style.color = '#2E2E2E';
+                
+                // Update all sections
+                const sections = document.querySelectorAll('section');
+                sections.forEach(section => {
+                    section.style.backgroundColor = '#FFFFFF';
+                    section.style.color = '#2E2E2E';
+                });
+                
+            } else {
+                // Switch to dark mode
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                console.log('✅ Switched to DARK mode');
+                
+                // Direct body manipulation
+                document.body.style.backgroundColor = '#1A1A1A';
+                document.body.style.color = '#FFFFFF';
+                
+                // Update all sections
+                const sections = document.querySelectorAll('section');
+                sections.forEach(section => {
+                    section.style.backgroundColor = '#1A1A1A';
+                    section.style.color = '#FFFFFF';
+                });
+            }
+            
+            console.log('Theme after toggle:', document.documentElement.getAttribute('data-theme'));
+            console.log('Body background:', document.body.style.backgroundColor);
+        }
+        
+        console.log('Inline toggleBackgroundMode function loaded');
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">
+                <span class="brand-text">NEXORA</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sale">Properties</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light btn-sm" onclick="toggleBackgroundMode()">
+                            <i class="fas fa-adjust me-1"></i> Change Mode
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="hero-content">
+                            <h1 class="hero-title animate-fade-in">NEXORA</h1>
+                            <p class="hero-tagline animate-slide-up">Smart Registration. Seamless Events.</p>
+                            <button class="btn-hero animate-pulse" onclick="scrollToSection('sale')">
+                                Explore Properties
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="hero-content">
+                            <h1 class="hero-title animate-fade-in">NEXORA</h1>
+                            <p class="hero-tagline animate-slide-up">Smart Registration. Seamless Events.</p>
+                            <button class="btn-hero animate-pulse" onclick="scrollToSection('sale')">
+                                Explore Properties
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="hero-content">
+                            <h1 class="hero-title animate-fade-in">NEXORA</h1>
+                            <p class="hero-tagline animate-slide-up">Smart Registration. Seamless Events.</p>
+                            <button class="btn-hero animate-pulse" onclick="scrollToSection('sale')">
+                                Explore Properties
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="about-content animate-fade-in">
+                        <h2 class="section-title">About NEXORA</h2>
+                        <p class="about-text">
+                            NEXORA is your premier destination for exceptional real estate and decoration services. 
+                            We specialize in connecting property owners with potential buyers and renters, 
+                            while offering world-class decoration services to transform spaces into dream homes.
+                        </p>
+                        <p class="about-text">
+                            Our smart registration system ensures seamless property listings, 
+                            and our event management capabilities make property viewing and transactions effortless.
+                        </p>
+                        <div class="about-icons mt-4">
+                            <div class="icon-item">
+                                <i class="fas fa-home"></i>
+                                <span>Premium Properties</span>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-paint-brush"></i>
+                                <span>Expert Decoration</span>
+                            </div>
+                            <div class="icon-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure Transactions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image animate-slide-up">
+                        <img src="https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="About NEXORA" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Our Services</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card scroll-animate">
+                        <div class="service-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Sale</h3>
+                        <p>Browse and purchase properties easily</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card scroll-animate" style="transition-delay: 0.1s;">
+                        <div class="service-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>Rent</h3>
+                        <p>Find rental properties quickly</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card scroll-animate" style="transition-delay: 0.2s;">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Decoration</h3>
+                        <p>View and contact owners for decoration items</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="service-card scroll-animate" style="transition-delay: 0.3s;">
+                        <div class="service-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3>Admin Dashboard</h3>
+                        <p>Manage listings, registrations, and statistics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sale Section -->
+    <section id="sale" class="sale-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Properties for Sale</h2>
+            <div class="row g-4" id="saleGrid">
+                <!-- Sale properties will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Rent Section -->
+    <section id="rent" class="rent-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Rental Properties</h2>
+            <div class="row g-4" id="rentGrid">
+                <!-- Rent properties will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Decoration Section -->
+    <section id="decoration" class="decoration-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Decoration Items</h2>
+            <div class="row g-4" id="decorationGrid">
+                <!-- Decoration items will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Modal -->
+    <div class="modal fade" id="propertyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Property Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="propertyCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+                        <div class="carousel-inner" id="modalCarousel">
+                            <!-- Carousel items will be dynamically added -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                    <div id="modalDescription"></div>
+                    <div class="modal-price mt-3" id="modalPrice"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-contact" onclick="showContactForm()">
+                        <i class="fas fa-envelope"></i> Contact Owner
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Contact Property Owner</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="contactName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="contactPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label">Message (Optional)</label>
+                            <textarea class="form-control" id="contactMessage" rows="3"></textarea>
+                        </div>
+                        <input type="hidden" id="contactPropertyId" name="property_id">
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-submit" form="contactForm">
+                        <i class="fas fa-paper-plane"></i> Submit
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 NEXORA. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-admin" onclick="window.location.href='admin/login.php'">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

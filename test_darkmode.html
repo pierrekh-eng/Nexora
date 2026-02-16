@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Test - NEXORA</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .test-section {
+            padding: 40px;
+            margin: 20px 0;
+            border-radius: 10px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid rgba(209, 0, 31, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .debug-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        [data-theme="dark"] .debug-info {
+            background: #2d2d2d;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-custom" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">
+                <span class="brand-text">NEXORA</span>
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <div class="theme-toggle">
+                    <input type="checkbox" id="darkModeToggle" class="dark-mode-checkbox">
+                    <label for="darkModeToggle" class="dark-mode-label">
+                        <i class="fas fa-moon dark-icon"></i>
+                        <i class="fas fa-sun light-icon"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px;">
+        <h1 class="text-center mb-4">Dark Mode Test Page</h1>
+        
+        <div class="debug-info">
+            <h3>Debug Information</h3>
+            <p>Current Theme: <span id="currentTheme">Loading...</span></p>
+            <p>HTML Attribute: <span id="htmlAttribute">Loading...</span></p>
+            <p>CSS Variables:</p>
+            <ul>
+                <li>bg-primary: <span id="bgPrimary">Loading...</span></li>
+                <li>text-primary: <span id="textPrimary">Loading...</span></li>
+                <li>nav-bg: <span id="navBg">Loading...</span></li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test Section 1</h2>
+            <p>This is a test section to verify dark mode is working. The background and text should change when you toggle the theme.</p>
+            <button class="btn btn-primary">Test Button</button>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test Section 2</h2>
+            <p>Another test section to ensure consistency across the page.</p>
+            <div class="alert alert-info">
+                This alert should also adapt to the theme.
+            </div>
+        </div>
+        
+        <div class="text-center">
+            <button onclick="testToggle()" class="btn btn-success mb-3">Test Toggle Function</button>
+            <button onclick="checkTheme()" class="btn btn-info mb-3">Check Current Theme</button>
+        </div>
+    </div>
+
+    <script>
+        // Test functions
+        function updateDebugInfo() {
+            const html = document.documentElement;
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            
+            document.getElementById('currentTheme').textContent = currentTheme;
+            document.getElementById('htmlAttribute').textContent = html.getAttribute('data-theme') || 'none';
+            
+            // Get CSS variables
+            const styles = getComputedStyle(document.documentElement);
+            document.getElementById('bgPrimary').textContent = styles.getPropertyValue('--bg-primary').trim();
+            document.getElementById('textPrimary').textContent = styles.getPropertyValue('--text-primary').trim();
+            document.getElementById('navBg').textContent = styles.getPropertyValue('--nav-bg').trim();
+        }
+        
+        function testToggle() {
+            const toggle = document.getElementById('darkModeToggle');
+            toggle.checked = !toggle.checked;
+            toggle.dispatchEvent(new Event('change'));
+            updateDebugInfo();
+        }
+        
+        function checkTheme() {
+            updateDebugInfo();
+            console.log('Theme check completed');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Test page loaded');
+            
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            console.log('Toggle found:', darkModeToggle);
+            
+            // Apply saved theme
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                darkModeToggle.checked = true;
+            }
+            
+            // Toggle dark mode
+            darkModeToggle.addEventListener('change', () => {
+                if (darkModeToggle.checked) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    console.log('Switched to dark mode');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'light');
+                    console.log('Switched to light mode');
+                }
+                updateDebugInfo();
+            });
+            
+            // Update debug info
+            updateDebugInfo();
+            
+            // Update debug info when theme changes
+            const observer = new MutationObserver(updateDebugInfo);
+            observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        });
+    </script>
+</body>
+</html>

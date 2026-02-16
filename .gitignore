@@ -1,0 +1,39 @@
+# PHP
+/vendor/
+
+# Environment variables
+.env
+
+# Cache directories
+/cache/
+/tmp/
+
+# Log files
+*.log
+/logs/
+
+# Temporary files
+/temp/
+uploads/temp/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database files (if any local dumps)
+/*.sql
+!database_setup.sql  # Keep the setup file if needed
+
+# Node modules (if using npm for frontend)
+node_modules/
+
+# Build outputs
+/dist/
+/build/

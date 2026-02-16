@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Debug - NEXORA</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .debug-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .log-entry {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+        }
+        .success { border-left-color: #28a745; }
+        .error { border-left-color: #dc3545; }
+        .info { border-left-color: #17a2b8; }
+        .warning { border-left-color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>Enhanced Contact Form Debug</h1>
+        
+        <div class="test-section">
+            <h3>Contact Form</h3>
+            
+            <!-- Contact Form Modal -->
+            <div class="modal fade" id="contactModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Contact Property Owner</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label for="contactName" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="contactName" value="Test User" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="contactEmail" value="test@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactPhone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="contactPhone" value="+1234567890" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactMessage" class="form-label">Message</label>
+                                    <textarea class="form-control" id="contactMessage" rows="3">Test message</textarea>
+                                </div>
+                                <input type="hidden" id="contactPropertyId" name="property_id" value="1">
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-submit" form="contactForm">
+                                <i class="fas fa-paper-plane"></i> Submit
+                            </button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="showContactForm()">
+                <i class="fas fa-envelope me-2"></i>Open Contact Form
+            </button>
+            <button class="btn btn-warning" onclick="testStepByStep()">
+                <i class="fas fa-play me-2"></i>Test Step by Step
+            </button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Debug Log</h3>
+            <div id="debugLog" style="max-height: 400px; overflow-y: auto;"></div>
+            <button class="btn btn-secondary" onclick="clearLog()">Clear Log</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Network Test</h3>
+            <button class="btn btn-info" onclick="testNetworkConnection()">Test Network</button>
+            <button class="btn btn-success" onclick="testAPIEndpoint()">Test API Endpoint</button>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced debug logging
+        function addLog(message, type = 'info', data = null) {
+            const log = document.getElementById('debugLog');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            
+            let logText = `[${new Date().toLocaleTimeString()}] ${message}`;
+            if (data) {
+                logText += '\n' + JSON.stringify(data, null, 2);
+            }
+            
+            entry.textContent = logText;
+            log.appendChild(entry);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        function clearLog() {
+            document.getElementById('debugLog').innerHTML = '';
+        }
+        
+        const API_BASE_URL = 'api';
+        
+        function showContactForm() {
+            addLog('Opening contact modal...', 'info');
+            try {
+                const contactModal = new bootstrap.Modal(document.getElementById('contactModal'));
+                contactModal.show();
+                addLog('Modal opened successfully', 'success');
+            } catch (error) {
+                addLog('Failed to open modal', 'error', error.message);
+            }
+        }
+        
+        // Validation functions
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function validatePhone(phone) {
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            return phoneRegex.test(phone) && phone.replace(/\D/g, '').length >= 10;
+        }
+        
+        // Enhanced submit function with detailed logging
+        async function submitContactForm() {
+            addLog('=== FORM SUBMISSION STARTED ===', 'info');
+            
+            try {
+                const form = document.getElementById('contactForm');
+                const name = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('contactEmail').value.trim();
+                const phone = document.getElementById('contactPhone').value.trim();
+                const message = document.getElementById('contactMessage').value.trim();
+                const propertyId = document.getElementById('contactPropertyId').value;
+                
+                addLog('Form data extracted', 'info', {
+                    name,
+                    email,
+                    phone,
+                    propertyId,
+                    messageLength: message.length
+                });
+                
+                // Validation
+                if (!name || !email || !phone) {
+                    addLog('Validation failed: Missing required fields', 'error');
+                    return;
+                }
+                
+                if (!validateEmail(email)) {
+                    addLog('Validation failed: Invalid email format', 'error');
+                    return;
+                }
+                
+                if (!validatePhone(phone)) {
+                    addLog('Validation failed: Invalid phone format', 'error');
+                    return;
+                }
+                
+                addLog('Validation passed', 'success');
+                
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                // Show loading state
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Sending...';
+                submitBtn.disabled = true;
+                
+                addLog('Button state changed to loading', 'info');
+                
+                // Prepare request data
+                const requestData = {
+                    type: 'visitor',
+                    fullname: name,
+                    email: email,
+                    phone: phone,
+                    property_id: propertyId || '',
+                    message: message
+                };
+                
+                addLog('Preparing API request', 'info', {
+                    url: `${API_BASE_URL}/register.php`,
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: requestData
+                });
+                
+                addLog('Sending fetch request...', 'info');
+                
+                const response = await fetch(`${API_BASE_URL}/register.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                addLog('Response received', 'info', {
+                    status: response.status,
+                    statusText: response.statusText,
+                    headers: Object.fromEntries(response.headers.entries())
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                addLog('Parsing JSON response...', 'info');
+                const data = await response.json();
+                addLog('Response parsed', 'info', data);
+                
+                if (data.success) {
+                    addLog('SUCCESS: Form submitted successfully!', 'success');
+                    
+                    // Reset form
+                    form.reset();
+                    addLog('Form reset', 'info');
+                    
+                    // Close modal
+                    const contactModal = bootstrap.Modal.getInstance(document.getElementById('contactModal'));
+                    if (contactModal) {
+                        contactModal.hide();
+                        addLog('Modal closed', 'info');
+                    }
+                    
+                    // Refresh page after delay
+                    addLog('Scheduling page refresh...', 'info');
+                    setTimeout(() => {
+                        addLog('Refreshing page now...', 'warning');
+                        window.location.reload();
+                    }, 500);
+                    
+                } else {
+                    addLog('API returned error', 'error', data);
+                }
+                
+            } catch (error) {
+                addLog('JavaScript error occurred', 'error', {
+                    name: error.name,
+                    message: error.message,
+                    stack: error.stack
+                });
+            } finally {
+                // Reset button state
+                const submitBtn = document.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit';
+                    submitBtn.disabled = false;
+                    addLog('Button state reset', 'info');
+                }
+            }
+        }
+        
+        // Test network connection
+        async function testNetworkConnection() {
+            addLog('=== NETWORK TEST STARTED ===', 'info');
+            
+            try {
+                addLog('Testing basic fetch to main site...', 'info');
+                const response = await fetch(window.location.origin, { method: 'HEAD' });
+                addLog('Basic fetch successful', 'success', {
+                    status: response.status,
+                    ok: response.ok
+                });
+            } catch (error) {
+                addLog('Network test failed', 'error', error.message);
+            }
+        }
+        
+        // Test API endpoint directly
+        async function testAPIEndpoint() {
+            addLog('=== API ENDPOINT TEST STARTED ===', 'info');
+            
+            try {
+                const testData = {
+                    type: 'visitor',
+                    fullname: 'API Test User',
+                    email: 'apitest' + Date.now() + '@test.com',
+                    phone: '+1234567890',
+                    property_id: '1',
+                    message: 'API test message'
+                };
+                
+                addLog('Testing API endpoint directly', 'info', testData);
+                
+                const response = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                addLog('API response received', 'info', {
+                    status: response.status,
+                    statusText: response.statusText
+                });
+                
+                const data = await response.json();
+                addLog('API response data', 'info', data);
+                
+                if (data.success) {
+                    addLog('Direct API test successful', 'success');
+                } else {
+                    addLog('Direct API test failed', 'error', data);
+                }
+                
+            } catch (error) {
+                addLog('API test error', 'error', error.message);
+            }
+        }
+        
+        // Step by step test
+        async function testStepByStep() {
+            addLog('=== STEP BY STEP TEST ===', 'info');
+            
+            // Step 1: Open modal
+            showContactForm();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            // Step 2: Submit form
+            addLog('Auto-submitting form in 2 seconds...', 'warning');
+            setTimeout(() => {
+                submitContactForm();
+            }, 2000);
+        }
+        
+        // Add form submit event listener
+        document.addEventListener('DOMContentLoaded', () => {
+            addLog('DOM loaded', 'info');
+            
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    addLog('Form submit event triggered', 'info');
+                    e.preventDefault();
+                    submitContactForm();
+                });
+                addLog('Form submit listener added', 'success');
+            } else {
+                addLog('Form not found!', 'error');
+            }
+        });
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

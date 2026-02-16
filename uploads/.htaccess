@@ -1,0 +1,55 @@
+# Restrict direct access to upload directories
+Options -Indexes
+Order deny,allow
+Deny from all
+
+# Allow access to specific file types through API
+<Files "*.jpg">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.jpeg">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.png">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.gif">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.webp">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.mp4">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.avi">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.mov">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.wmv">
+    Order allow,deny
+    Allow from all
+</Files>
+
+<Files "*.flv">
+    Order allow,deny
+    Allow from all
+</Files>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form Debug - NEXORA</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .debug-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .validation-result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .valid {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .invalid {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="debug-container">
+        <h1>Contact Form Validation Debug</h1>
+        
+        <div class="test-section">
+            <h3>Test Email Validation</h3>
+            <input type="email" class="form-control" id="testEmail" placeholder="Enter email to test">
+            <button class="btn btn-primary mt-2" onclick="testEmailValidation()">Test Email</button>
+            <div id="emailResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test Phone Validation</h3>
+            <input type="tel" class="form-control" id="testPhone" placeholder="Enter phone to test">
+            <button class="btn btn-primary mt-2" onclick="testPhoneValidation()">Test Phone</button>
+            <div id="phoneResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Test Complete Form</h3>
+            <form id="debugForm">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" class="form-control" id="debugName" value="Test User">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="debugEmail" value="test@example.com">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" id="debugPhone" value="+1234567890">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" id="debugMessage" rows="3">Test message</textarea>
+                </div>
+                
+                <button type="button" class="btn btn-primary" onclick="testFormSubmission()">
+                    <i class="fas fa-paper-plane me-2"></i>Test Form Submission
+                </button>
+            </form>
+            <div id="formResult"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Sample Valid Phone Numbers</h3>
+            <ul>
+                <li><code>+1234567890</code> - International format</li>
+                <li><code>(123) 456-7890</code> - US format</li>
+                <li><code>123-456-7890</code> - Hyphen format</li>
+                <li><code>1234567890</code> - Simple digits</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Email validation function (from script.js)
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Phone validation function (from script.js)
+        function validatePhone(phone) {
+            const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+            return phoneRegex.test(phone) && phone.replace(/\D/g, '').length >= 10;
+        }
+        
+        function testEmailValidation() {
+            const email = document.getElementById('testEmail').value;
+            const result = document.getElementById('emailResult');
+            
+            if (validateEmail(email)) {
+                result.innerHTML = '<div class="validation-result valid">✅ Valid email format</div>';
+            } else {
+                result.innerHTML = '<div class="validation-result invalid">❌ Invalid email format</div>';
+            }
+        }
+        
+        function testPhoneValidation() {
+            const phone = document.getElementById('testPhone').value;
+            const result = document.getElementById('phoneResult');
+            
+            if (validatePhone(phone)) {
+                result.innerHTML = '<div class="validation-result valid">✅ Valid phone format</div>';
+            } else {
+                const digits = phone.replace(/\D/g, '');
+                result.innerHTML = '<div class="validation-result invalid">❌ Invalid phone format<br>Digits found: ' + digits.length + ' (need at least 10)</div>';
+            }
+        }
+        
+        async function testFormSubmission() {
+            const name = document.getElementById('debugName').value.trim();
+            const email = document.getElementById('debugEmail').value.trim();
+            const phone = document.getElementById('debugPhone').value.trim();
+            const message = document.getElementById('debugMessage').value.trim();
+            const result = document.getElementById('formResult');
+            
+            // Validation
+            if (!name || !email || !phone) {
+                result.innerHTML = '<div class="validation-result invalid">❌ Please fill in all required fields</div>';
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                result.innerHTML = '<div class="validation-result invalid">❌ Please enter a valid email address</div>';
+                return;
+            }
+            
+            if (!validatePhone(phone)) {
+                result.innerHTML = '<div class="validation-result invalid">❌ Please enter a valid phone number</div>';
+                return;
+            }
+            
+            result.innerHTML = '<div class="validation-result valid">✅ Form validation passed! Testing submission...</div>';
+            
+            try {
+                const response = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        type: 'visitor',
+                        fullname: name,
+                        email: email,
+                        phone: phone,
+                        property_id: '1',
+                        message: message
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    result.innerHTML = '<div class="validation-result valid">✅ SUCCESS: ' + (data.message || 'Message sent successfully!') + '</div>';
+                } else {
+                    result.innerHTML = '<div class="validation-result invalid">❌ ERROR: ' + (data.error || 'Unknown error') + '</div>';
+                }
+                
+            } catch (error) {
+                result.innerHTML = '<div class="validation-result invalid">❌ JAVASCRIPT ERROR: ' + error.message + '</div>';
+            }
+        }
+        
+        // Test on page load
+        window.onload = function() {
+            setTimeout(testPhoneValidation, 1000);
+        };
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
